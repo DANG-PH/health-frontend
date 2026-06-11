@@ -24,12 +24,12 @@ export interface AuditLogQuery {
 
 export const auditApi = {
   listLogs: async (query?: AuditLogQuery): Promise<AuditLog[]> => {
-    const response = await api.get('/api/v1/audit-logs', { params: query });
+    const response = await api.get('/services/v1/audit-logs', { params: query });
     return response.data;
   },
 
   createLog: async (data: Omit<AuditLog, 'log_id' | 'timestamp'>): Promise<AuditLog> => {
-    const response = await api.post('/api/v1/audit-logs', data);
+    const response = await api.post('/services/v1/audit-logs', data);
     return response.data;
   },
 };

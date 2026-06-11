@@ -8,7 +8,7 @@ import {
   HourglassOutlined, 
   UndoOutlined 
 } from '@ant-design/icons';
-import { BillingResponse } from '@/api/billing';
+import { BillingResponse } from '@/services/billing';
 
 const { Text } = Typography;
 

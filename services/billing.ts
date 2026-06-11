@@ -93,22 +93,22 @@ export interface DoctorPayoutUpdate {
 export const billingApi = {
   // Billing
   createBilling: async (data: BillingCreate): Promise<BillingResponse> => {
-    const response = await api.post('/api/v1/billing', data);
+    const response = await api.post('/services/v1/billing', data);
     return response.data;
   },
 
   getBilling: async (billingId: string): Promise<BillingResponse> => {
-    const response = await api.get(`/api/v1/billing/${billingId}`);
+    const response = await api.get(`/services/v1/billing/${billingId}`);
     return response.data;
   },
 
   getMyInvoices: async (): Promise<BillingResponse[]> => {
-    const response = await api.get('/api/v1/patients/me/invoices');
+    const response = await api.get('/services/v1/patients/me/invoices');
     return response.data;
   },
 
   getBillingByAppointment: async (appointmentId: string): Promise<BillingResponse> => {
-    const response = await api.get(`/api/v1/appointments/${appointmentId}/billing`);
+    const response = await api.get(`/services/v1/appointments/${appointmentId}/billing`);
     return response.data;
   },
 
@@ -121,18 +121,18 @@ export const billingApi = {
     skip?: number;
     limit?: number;
   }): Promise<BillingResponse[]> => {
-    const response = await api.get('/api/v1/billing', { params });
+    const response = await api.get('/services/v1/billing', { params });
     return response.data;
   },
 
   // Manual Payments (Admin)
   createPayment: async (data: PaymentCreate): Promise<PaymentResponse> => {
-    const response = await api.post('/api/v1/payments', data);
+    const response = await api.post('/services/v1/payments', data);
     return response.data;
   },
 
   updatePaymentStatus: async (transactionId: string, data: PaymentStatusUpdate): Promise<PaymentResponse> => {
-    const response = await api.patch(`/api/v1/payments/${transactionId}/status`, data);
+    const response = await api.patch(`/services/v1/payments/${transactionId}/status`, data);
     return response.data;
   },
 
@@ -144,7 +144,7 @@ export const billingApi = {
     targetAccountNo: string,
     targetAccountName?: string
   ): Promise<any> => {
-    const response = await api.post('/api/v1/payments/vietqr-refund', {
+    const response = await api.post('/services/v1/payments/vietqr-refund', {
       transaction_id: transactionId,
       amount,
       content,
@@ -157,17 +157,17 @@ export const billingApi = {
 
   // Doctor Payouts
   calculateDoctorEarnings: async (data: DoctorEarningsCalculate): Promise<DoctorEarningsResponse> => {
-    const response = await api.post('/api/v1/doctor-payouts/calculate-earnings', data);
+    const response = await api.post('/services/v1/doctor-payouts/calculate-earnings', data);
     return response.data;
   },
 
   createDoctorPayout: async (data: DoctorPayoutCreate): Promise<DoctorPayoutRead> => {
-    const response = await api.post('/api/v1/doctor-payouts', data);
+    const response = await api.post('/services/v1/doctor-payouts', data);
     return response.data;
   },
 
   getDoctorPayouts: async (doctorId?: string, status?: string): Promise<DoctorPayoutRead[]> => {
-    let url = '/api/v1/doctor-payouts?';
+    let url = '/services/v1/doctor-payouts?';
     if (doctorId) url += `doctor_id=${doctorId}&`;
     if (status) url += `status=${status}`;
     const response = await api.get(url);
@@ -175,7 +175,7 @@ export const billingApi = {
   },
 
   updatePayoutStatus: async (payoutId: string, data: DoctorPayoutUpdate): Promise<DoctorPayoutRead> => {
-    const response = await api.patch(`/api/v1/doctor-payouts/${payoutId}`, data);
+    const response = await api.patch(`/services/v1/doctor-payouts/${payoutId}`, data);
     return response.data;
   },
 };

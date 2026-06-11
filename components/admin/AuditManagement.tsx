@@ -22,7 +22,7 @@ import {
   SyncOutlined,
   ClearOutlined
 } from '@ant-design/icons';
-import { auditApi, AuditLog, AuditLogQuery } from '@/api/audit';
+import { auditApi, AuditLog, AuditLogQuery } from '@/services/audit';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;

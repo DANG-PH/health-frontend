@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Form, Input, Button, Space, Typography, Tag, App, Spin } from 'antd';
 import { FileTextOutlined, EditOutlined, LockOutlined } from '@ant-design/icons';
-import { medicalRecordApi, MedicalRecord, MedicalRecordCreate, MedicalRecordUpdate } from '@/api/medical_record';
-import { appointmentApi } from '@/api/appointment';
+import { medicalRecordApi, MedicalRecord, MedicalRecordCreate, MedicalRecordUpdate } from '@/services/medical_record';
+import { appointmentApi } from '@/services/appointment';
 import { getErrorMessage } from '@/utils/errorHandler';
 import dayjs from 'dayjs';
 

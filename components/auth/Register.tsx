@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Form, Input, Button, Card, Typography, message } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
-import { authApi } from '@/api/auth';
+import { authApi } from '@/services/auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 

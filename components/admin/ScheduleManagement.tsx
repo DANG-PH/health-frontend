@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Tag, Space, DatePicker, Select, App, Modal, Form, InputNumber, Popconfirm } from 'antd';
 import { CalendarOutlined, SearchOutlined, PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
-import { doctorApi, Schedule, Doctor } from '@/api/doctor';
-import { departmentApi, Department } from '@/api/department';
+import { doctorApi, Schedule, Doctor } from '@/services/doctor';
+import { departmentApi, Department } from '@/services/department';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 

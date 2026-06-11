@@ -31,32 +31,32 @@ export const clinicalServiceApi = {
     const params: any = { active_only: activeOnly, bhyt_only: bhytOnly };
     if (search) params.search = search;
     
-    const response = await api.get('/api/v1/services', { params });
+    const response = await api.get('/services/v1/services', { params });
     return response.data;
   },
 
   getService: async (serviceId: string): Promise<ClinicalService> => {
-    const response = await api.get(`/api/v1/services/${serviceId}`);
+    const response = await api.get(`/services/v1/services/${serviceId}`);
     return response.data;
   },
 
   createService: async (data: ClinicalServiceCreate): Promise<ClinicalService> => {
-    const response = await api.post('/api/v1/services', data);
+    const response = await api.post('/services/v1/services', data);
     return response.data;
   },
 
   updateService: async (serviceId: string, data: ClinicalServiceUpdate): Promise<ClinicalService> => {
-    const response = await api.patch(`/api/v1/services/${serviceId}`, data);
+    const response = await api.patch(`/services/v1/services/${serviceId}`, data);
     return response.data;
   },
 
   deactivateService: async (serviceId: string): Promise<ClinicalService> => {
-    const response = await api.delete(`/api/v1/services/${serviceId}`);
+    const response = await api.delete(`/services/v1/services/${serviceId}`);
     return response.data;
   },
 
   reactivateService: async (serviceId: string): Promise<ClinicalService> => {
-    const response = await api.patch(`/api/v1/services/${serviceId}/reactivate`);
+    const response = await api.patch(`/services/v1/services/${serviceId}/reactivate`);
     return response.data;
   },
 };

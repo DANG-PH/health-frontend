@@ -19,7 +19,7 @@ import {
   HourglassOutlined,
   ClearOutlined
 } from '@ant-design/icons';
-import { orderApi, Order } from '@/api/order';
+import { orderApi, Order } from '@/services/order';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;

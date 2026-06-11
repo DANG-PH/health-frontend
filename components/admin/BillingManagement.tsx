@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Tag, Space, Modal, Form, Select, App, InputNumber, Typography, Tooltip, Input, DatePicker, Drawer } from 'antd';
 import { CreditCardOutlined, SearchOutlined, UndoOutlined, CheckCircleOutlined, EyeOutlined, DollarOutlined } from '@ant-design/icons';
-import { billingApi, BillingResponse, PaymentResponse } from '@/api/billing';
-import { patientApi, PatientResponse } from '@/api/patient';
+import { billingApi, BillingResponse, PaymentResponse } from '@/services/billing';
+import { patientApi, PatientResponse } from '@/services/patient';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 import BillingSummaryStats from './BillingSummaryStats';

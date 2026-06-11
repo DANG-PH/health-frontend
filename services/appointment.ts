@@ -34,13 +34,13 @@ export interface AppointmentResponse extends Appointment {
 export const appointmentApi = {
   // 1. Đặt lịch khám
   bookAppointment: async (data: AppointmentCreate): Promise<AppointmentResponse> => {
-    const response = await api.post('/api/v1/appointments', data);
+    const response = await api.post('/services/v1/appointments', data);
     return response.data;
   },
 
   // 2. Lấy mã QR
   getVietQR: async (billingId: string): Promise<any> => {
-    const response = await api.post(`/api/v1/billing/${billingId}/vietqr`);
+    const response = await api.post(`/services/v1/billing/${billingId}/vietqr`);
     return response.data;
   },
 
@@ -58,13 +58,13 @@ export const appointmentApi = {
         }
       ]
     };
-    const response = await api.post('/api/v1/billing/vietqr-webhook', payload);
+    const response = await api.post('/services/v1/billing/vietqr-webhook', payload);
     return response.data;
   },
 
   // 4. Xem chi tiết
   getAppointment: async (appointmentId: string): Promise<any> => {
-    const response = await api.get(`/api/v1/appointments/${appointmentId}`);
+    const response = await api.get(`/services/v1/appointments/${appointmentId}`);
     return response.data;
   },
 
@@ -72,13 +72,13 @@ export const appointmentApi = {
   getPatientAppointments: async (patientId: string, statusFilter?: string): Promise<any> => {
     const params: any = {};
     if (statusFilter) params.status_filter = statusFilter;
-    const response = await api.get(`/api/v1/patients/${patientId}/appointments`, { params });
+    const response = await api.get(`/services/v1/patients/${patientId}/appointments`, { params });
     return response.data;
   },
   
   // 6. Admin đổi trạng thái
   updateStatus: async (appointmentId: string, status: string): Promise<Appointment> => {
-    const response = await api.patch(`/api/v1/appointments/${appointmentId}/status`, { status });
+    const response = await api.patch(`/services/v1/appointments/${appointmentId}/status`, { status });
     return response.data;
   },
 
@@ -86,7 +86,7 @@ export const appointmentApi = {
   getTodayAppointments: async (doctorId?: string): Promise<any> => {
     const params: any = {};
     if (doctorId) params.doctor_id = doctorId;
-    const response = await api.get('/api/v1/appointments/today', { params });
+    const response = await api.get('/services/v1/appointments/today', { params });
     return response.data;
   },
 
@@ -95,13 +95,13 @@ export const appointmentApi = {
     const params: any = {};
     if (dateFilter) params.date_filter = dateFilter;
     if (statusFilter) params.status_filter = statusFilter;
-    const response = await api.get(`/api/v1/doctors/${doctorId}/appointments`, { params });
+    const response = await api.get(`/services/v1/doctors/${doctorId}/appointments`, { params });
     return response.data;
   },
 
   // 9. Admin: Dọn dẹp lịch quá hạn (mark-no-shows)
   markNoShows: async (): Promise<any> => {
-    const response = await api.post('/api/v1/appointments/mark-no-shows');
+    const response = await api.post('/services/v1/appointments/mark-no-shows');
     return response.data;
   },
 
@@ -112,7 +112,7 @@ export const appointmentApi = {
     refund_account_name?: string;
     refund_reason?: string;
   }): Promise<any> => {
-    const response = await api.post(`/api/v1/appointments/${appointmentId}/cancel`, refundData);
+    const response = await api.post(`/services/v1/appointments/${appointmentId}/cancel`, refundData);
     return response.data;
   }
 };

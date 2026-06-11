@@ -28,17 +28,17 @@ export interface Order {
 
 export const orderApi = {
   listOrders: async (): Promise<Order[]> => {
-    const response = await api.get('/api/v1/orders/');
+    const response = await api.get('/services/v1/orders/');
     return response.data;
   },
 
   createOrder: async (data: OrderCreate): Promise<Order> => {
-    const response = await api.post('/api/v1/orders/', data);
+    const response = await api.post('/services/v1/orders/', data);
     return response.data;
   },
 
   checkExpiredOrders: async (): Promise<{ message: string }> => {
-    const response = await api.post('/api/v1/orders/check-expired');
+    const response = await api.post('/services/v1/orders/check-expired');
     return response.data;
   },
 
@@ -54,7 +54,7 @@ export const orderApi = {
         }
       ]
     };
-    const response = await api.post('/api/v1/billing/vietqr-webhook', payload);
+    const response = await api.post('/services/v1/billing/vietqr-webhook', payload);
     return response.data;
   },
 };

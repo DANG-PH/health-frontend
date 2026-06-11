@@ -22,7 +22,7 @@ import {
   DollarOutlined,
   ArrowUpOutlined
 } from '@ant-design/icons';
-import { reportApi, RevenueSummary, DoctorRevenueItem, MedicationRevenueItem } from '@/api/report';
+import { reportApi, RevenueSummary, DoctorRevenueItem, MedicationRevenueItem } from '@/services/report';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;

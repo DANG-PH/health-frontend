@@ -53,27 +53,27 @@ export const notificationApi = {
     const params: any = { skip, limit };
     if (recipientId) params.recipient_id = recipientId;
     if (statusFilter) params.status_filter = statusFilter;
-    const response = await api.get('/api/v1/notifications', { params });
+    const response = await api.get('/services/v1/notifications', { params });
     return response.data;
   },
 
   createNotification: async (data: NotificationCreate): Promise<Notification> => {
-    const response = await api.post('/api/v1/notifications', data);
+    const response = await api.post('/services/v1/notifications', data);
     return response.data;
   },
 
   markNotificationSent: async (notificationId: string): Promise<Notification> => {
-    const response = await api.patch(`/api/v1/notifications/${notificationId}/sent`);
+    const response = await api.patch(`/services/v1/notifications/${notificationId}/sent`);
     return response.data;
   },
 
   markNotificationFailed: async (notificationId: string): Promise<Notification> => {
-    const response = await api.patch(`/api/v1/notifications/${notificationId}/failed`);
+    const response = await api.patch(`/services/v1/notifications/${notificationId}/failed`);
     return response.data;
   },
 
   triggerBhytExpiryAlerts: async (daysBefore: number = 30): Promise<{ detail: string }> => {
-    const response = await api.post('/api/v1/notifications/cron/bhyt-expiry', null, {
+    const response = await api.post('/services/v1/notifications/cron/bhyt-expiry', null, {
       params: { days_before: daysBefore }
     });
     return response.data;
@@ -86,17 +86,17 @@ export const notificationApi = {
   ): Promise<SupportRequest[]> => {
     const params: any = { skip, limit };
     if (statusFilter) params.status = statusFilter; // Assuming param is 'status' or 'status_filter', checking router...
-    const response = await api.get('/api/v1/support-requests', { params });
+    const response = await api.get('/services/v1/support-requests', { params });
     return response.data;
   },
 
   updateSupportRequest: async (requestId: string, data: SupportRequestUpdate): Promise<SupportRequest> => {
-    const response = await api.patch(`/api/v1/support-requests/${requestId}`, data);
+    const response = await api.patch(`/services/v1/support-requests/${requestId}`, data);
     return response.data;
   },
 
   createSupportRequest: async (data: any): Promise<SupportRequest> => {
-    const response = await api.post('/api/v1/support-requests', data);
+    const response = await api.post('/services/v1/support-requests', data);
     return response.data;
   },
 };

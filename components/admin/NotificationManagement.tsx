@@ -25,7 +25,7 @@ import {
   ExclamationCircleOutlined,
   SyncOutlined
 } from '@ant-design/icons';
-import { notificationApi, Notification, NotificationCreate, SupportRequest, SupportRequestUpdate } from '@/api/notification';
+import { notificationApi, Notification, NotificationCreate, SupportRequest, SupportRequestUpdate } from '@/services/notification';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;

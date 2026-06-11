@@ -41,9 +41,9 @@ import {
   ClockCircleOutlined,
   MailOutlined
 } from '@ant-design/icons';
-import { clinicalServiceApi, ClinicalService } from '@/api/clinical_service';
-import { patientApi, BHYTRecord } from '@/api/patient';
-import { notificationApi } from '@/api/notification';
+import { clinicalServiceApi, ClinicalService } from '@/services/clinical_service';
+import { patientApi, BHYTRecord } from '@/services/patient';
+import { notificationApi } from '@/services/notification';
 import dayjs from 'dayjs';
 
 const { Text, Title, Paragraph } = Typography;

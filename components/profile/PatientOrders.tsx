@@ -26,9 +26,9 @@ import {
   MedicineBoxOutlined,
   SafetyOutlined
 } from '@ant-design/icons';
-import { orderApi, Order } from '@/api/order';
-import { patientApi, BHYTRecord } from '@/api/patient';
-import { inventoryApi, Medication } from '@/api/inventory';
+import { orderApi, Order } from '@/services/order';
+import { patientApi, BHYTRecord } from '@/services/patient';
+import { inventoryApi, Medication } from '@/services/inventory';
 import dayjs from 'dayjs';
 
 const { Text, Title } = Typography;

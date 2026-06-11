@@ -39,27 +39,27 @@ export const doctorApi = {
     if (departmentId) params.department_id = departmentId;
     if (search) params.search = search;
     
-    const response = await api.get('/api/v1/doctors', { params });
+    const response = await api.get('/services/v1/doctors', { params });
     return response.data;
   },
 
   getDoctorDetails: async (doctorId: string): Promise<any> => {
-    const response = await api.get(`/api/v1/doctors/${doctorId}`);
+    const response = await api.get(`/services/v1/doctors/${doctorId}`);
     return response.data;
   },
 
   createDoctor: async (data: any): Promise<Doctor> => {
-    const response = await api.post('/api/v1/doctors', data);
+    const response = await api.post('/services/v1/doctors', data);
     return response.data;
   },
 
   updateDoctor: async (doctorId: string, data: any): Promise<Doctor> => {
-    const response = await api.patch(`/api/v1/doctors/${doctorId}`, data);
+    const response = await api.patch(`/services/v1/doctors/${doctorId}`, data);
     return response.data;
   },
 
   deactivateDoctor: async (doctorId: string): Promise<Doctor> => {
-    const response = await api.delete(`/api/v1/doctors/${doctorId}`);
+    const response = await api.delete(`/services/v1/doctors/${doctorId}`);
     return response.data;
   },
 
@@ -74,7 +74,7 @@ export const doctorApi = {
     if (doctorId) params.doctor_id = doctorId;
     if (dateFilter) params.date_filter = dateFilter;
 
-    const response = await api.get('/api/v1/schedules', { params });
+    const response = await api.get('/services/v1/schedules', { params });
     return response.data;
   },
 
@@ -82,27 +82,27 @@ export const doctorApi = {
     const params: any = { date_filter: dateFilter };
     if (departmentId) params.department_id = departmentId;
 
-    const response = await api.get('/api/v1/schedules/available', { params });
+    const response = await api.get('/services/v1/schedules/available', { params });
     return response.data;
   },
 
   getScheduleDetails: async (scheduleId: string): Promise<Schedule> => {
-    const response = await api.get(`/api/v1/schedules/${scheduleId}`);
+    const response = await api.get(`/services/v1/schedules/${scheduleId}`);
     return response.data;
   },
 
   createSchedule: async (data: any): Promise<Schedule> => {
-    const response = await api.post('/api/v1/schedules', data);
+    const response = await api.post('/services/v1/schedules', data);
     return response.data;
   },
 
   updateSchedule: async (scheduleId: string, data: any): Promise<Schedule> => {
-    const response = await api.patch(`/api/v1/schedules/${scheduleId}`, data);
+    const response = await api.patch(`/services/v1/schedules/${scheduleId}`, data);
     return response.data;
   },
 
   cancelSchedule: async (scheduleId: string): Promise<Schedule> => {
-    const response = await api.delete(`/api/v1/schedules/${scheduleId}`);
+    const response = await api.delete(`/services/v1/schedules/${scheduleId}`);
     return response.data;
   },
 };

@@ -47,51 +47,51 @@ export interface InventoryCreate {
 
 export const inventoryApi = {
   listMedications: async (activeOnly: boolean = false): Promise<Medication[]> => {
-    const response = await api.get('/api/v1/medications', {
+    const response = await api.get('/services/v1/medications', {
       params: { active_only: activeOnly },
     });
     return response.data;
   },
 
   createMedication: async (data: MedicationCreate): Promise<Medication> => {
-    const response = await api.post('/api/v1/medications', data);
+    const response = await api.post('/services/v1/medications', data);
     return response.data;
   },
 
   updateMedication: async (medicationId: string, data: MedicationUpdate): Promise<Medication> => {
-    const response = await api.patch(`/api/v1/medications/${medicationId}`, data);
+    const response = await api.patch(`/services/v1/medications/${medicationId}`, data);
     return response.data;
   },
 
   deactivateMedication: async (medicationId: string): Promise<Medication> => {
-    const response = await api.delete(`/api/v1/medications/${medicationId}`);
+    const response = await api.delete(`/services/v1/medications/${medicationId}`);
     return response.data;
   },
 
   reactivateMedication: async (medicationId: string): Promise<Medication> => {
-    const response = await api.patch(`/api/v1/medications/${medicationId}/reactivate`);
+    const response = await api.patch(`/services/v1/medications/${medicationId}/reactivate`);
     return response.data;
   },
 
   listInventory: async (medicationId?: string): Promise<InventoryBatch[]> => {
     const params: any = {};
     if (medicationId) params.medication_id = medicationId;
-    const response = await api.get('/api/v1/inventory', { params });
+    const response = await api.get('/services/v1/inventory', { params });
     return response.data;
   },
 
   getExpiringSoon: async (days: number = 30): Promise<InventoryBatch[]> => {
-    const response = await api.get('/api/v1/inventory/expiring', { params: { days } });
+    const response = await api.get('/services/v1/inventory/expiring', { params: { days } });
     return response.data;
   },
 
   getStockTotal: async (medicationId: string): Promise<{ medication_id: string, total_stock: number }> => {
-    const response = await api.get(`/api/v1/medications/${medicationId}/stock`);
+    const response = await api.get(`/services/v1/medications/${medicationId}/stock`);
     return response.data;
   },
 
   addInventoryBatch: async (data: InventoryCreate): Promise<InventoryBatch> => {
-    const response = await api.post('/api/v1/inventory', data);
+    const response = await api.post('/services/v1/inventory', data);
     return response.data;
   },
 };

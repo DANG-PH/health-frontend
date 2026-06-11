@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Form, Input, Button, DatePicker, Select, message, Spin, Card, Space, Divider, Tag, Typography } from 'antd';
 import { SafetyOutlined, CalendarOutlined, CheckCircleOutlined, ExclamationCircleOutlined, SyncOutlined } from '@ant-design/icons';
-import { patientApi, PatientCreate, BHYTRecord } from '@/api/patient';
+import { patientApi, PatientCreate, BHYTRecord } from '@/services/patient';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 

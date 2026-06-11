@@ -5,10 +5,10 @@ import { Steps, Card, DatePicker, Select, Button, Form, Input, Typography, Tag, 
 import { getErrorMessage } from '@/utils/errorHandler';
 import { CalendarOutlined, InfoCircleOutlined, QrcodeOutlined, CheckCircleOutlined, SafetyOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import { patientApi } from '@/api/patient';
-import { doctorApi } from '@/api/doctor';
-import { departmentApi } from '@/api/department';
-import { appointmentApi } from '@/api/appointment';
+import { patientApi } from '@/services/patient';
+import { doctorApi } from '@/services/doctor';
+import { departmentApi } from '@/services/department';
+import { appointmentApi } from '@/services/appointment';
 
 const { Title, Text } = Typography;
 const { Option } = Select;

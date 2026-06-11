@@ -28,7 +28,7 @@ import {
   EditOutlined,
   StopOutlined
 } from '@ant-design/icons';
-import { clinicalServiceApi, ClinicalService, ClinicalServiceCreate } from '@/api/clinical_service';
+import { clinicalServiceApi, ClinicalService, ClinicalServiceCreate } from '@/services/clinical_service';
 
 const { Title, Text, Paragraph } = Typography;
 

@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Table, Tag, Typography, message, Space, Button, Modal, Form, Input, Select } from 'antd';
 import { SyncOutlined, CheckCircleOutlined, CloseCircleOutlined, ClockCircleOutlined, ExclamationCircleOutlined, EyeOutlined } from '@ant-design/icons';
-import { appointmentApi } from '@/api/appointment';
-import { patientApi } from '@/api/patient';
+import { appointmentApi } from '@/services/appointment';
+import { patientApi } from '@/services/patient';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 

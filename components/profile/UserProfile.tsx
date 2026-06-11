@@ -10,7 +10,7 @@ import {
   CustomerServiceOutlined, ShoppingCartOutlined, MedicineBoxOutlined,
   LogoutOutlined, SettingOutlined, IdcardOutlined, HomeOutlined
 } from '@ant-design/icons';
-import { authApi } from '@/api/auth';
+import { authApi } from '@/services/auth';
 import { getErrorMessage } from '@/utils/errorHandler';
 import { useRouter } from 'next/navigation';
 import PatientProfileForm from './PatientProfileForm';

@@ -27,7 +27,7 @@ import {
   HistoryOutlined,
   SearchOutlined
 } from '@ant-design/icons';
-import { inventoryApi, InventoryBatch, InventoryCreate, Medication } from '@/api/inventory';
+import { inventoryApi, InventoryBatch, InventoryCreate, Medication } from '@/services/inventory';
 import dayjs from 'dayjs';
 
 const { Title, Text, Paragraph } = Typography;

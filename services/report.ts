@@ -46,28 +46,28 @@ export interface PatientFinancialSummary {
 
 export const reportApi = {
   getRevenueSummary: async (startDate: string, endDate: string): Promise<RevenueSummary> => {
-    const response = await api.get('/api/v1/api/v1/reports/revenue/summary', {
+    const response = await api.get('/services/v1/services/v1/reports/revenue/summary', {
       params: { start_date: startDate, end_date: endDate },
     });
     return response.data;
   },
 
   getDoctorRevenue: async (startDate: string, endDate: string): Promise<DoctorRevenueResponse> => {
-    const response = await api.get('/api/v1/api/v1/reports/revenue/doctors', {
+    const response = await api.get('/services/v1/services/v1/reports/revenue/doctors', {
       params: { start_date: startDate, end_date: endDate },
     });
     return response.data;
   },
 
   getMedicationRevenue: async (startDate: string, endDate: string): Promise<MedicationRevenueResponse> => {
-    const response = await api.get('/api/v1/api/v1/reports/revenue/medications', {
+    const response = await api.get('/services/v1/services/v1/reports/revenue/medications', {
       params: { start_date: startDate, end_date: endDate },
     });
     return response.data;
   },
 
   getPatientFinancials: async (patientId: string): Promise<PatientFinancialSummary> => {
-    const response = await api.get(`/api/v1/api/v1/reports/financials/patients/${patientId}`);
+    const response = await api.get(`/services/v1/services/v1/reports/financials/patients/${patientId}`);
     return response.data;
   },
 };

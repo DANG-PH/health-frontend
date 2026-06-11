@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Table, Tag, Typography, Badge, message, Button, Modal, Form, Input, Select, Space } from 'antd';
 import { CustomerServiceOutlined, PlusOutlined, SyncOutlined } from '@ant-design/icons';
-import { notificationApi, SupportRequest } from '@/api/notification';
+import { notificationApi, SupportRequest } from '@/services/notification';
 import dayjs from 'dayjs';
 
 const { Text } = Typography;

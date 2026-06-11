@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Form, Button, Switch, message, Spin, Alert, Typography } from 'antd';
-import { patientApi, ConsentCreate } from '@/api/patient';
+import { patientApi, ConsentCreate } from '@/services/patient';
 import { getErrorMessage } from '@/utils/errorHandler';
 
 const { Text, Paragraph } = Typography;

@@ -36,7 +36,7 @@ import {
   EyeOutlined,
   PlusOutlined
 } from '@ant-design/icons';
-import { departmentApi, Department } from '@/api/department';
+import { departmentApi, Department } from '@/services/department';
 
 const { Title, Text, Paragraph } = Typography;
 

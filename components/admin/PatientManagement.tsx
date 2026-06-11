@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Tag, Space, Modal, Form, Input, DatePicker, Select, App, Descriptions, Divider, Popconfirm, Tabs } from 'antd';
 import { PlusOutlined, SearchOutlined, EyeOutlined, EditOutlined, DeleteOutlined, CreditCardOutlined, CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
-import { patientApi, PatientResponse, PatientWithBHYT, ConsentResponse, BHYTRecord } from '@/api/patient';
-import { medicalRecordApi, MedicalRecord } from '@/api/medical_record';
+import { patientApi, PatientResponse, PatientWithBHYT, ConsentResponse, BHYTRecord } from '@/services/patient';
+import { medicalRecordApi, MedicalRecord } from '@/services/medical_record';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 

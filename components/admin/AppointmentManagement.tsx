@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Typography, Tag, Select, Button, Space, DatePicker, Modal, App } from 'antd';
 import { SyncOutlined, CheckCircleOutlined, CloseCircleOutlined, ClockCircleOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
-import { appointmentApi } from '@/api/appointment';
-import { doctorApi, Doctor } from '@/api/doctor';
+import { appointmentApi } from '@/services/appointment';
+import { doctorApi, Doctor } from '@/services/doctor';
 import dayjs from 'dayjs';
 import { getErrorMessage } from '@/utils/errorHandler';
 import MedicalRecordModal from './MedicalRecordModal';

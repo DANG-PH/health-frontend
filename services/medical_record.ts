@@ -40,32 +40,32 @@ export interface SignRecordRequest {
 
 export const medicalRecordApi = {
   getRecord: async (recordId: string): Promise<MedicalRecord> => {
-    const response = await api.get(`/api/v1/medical-records/${recordId}`);
+    const response = await api.get(`/services/v1/medical-records/${recordId}`);
     return response.data;
   },
 
   getRecordByAppointment: async (appointmentId: string): Promise<MedicalRecord> => {
-    const response = await api.get(`/api/v1/appointments/${appointmentId}/medical-record`);
+    const response = await api.get(`/services/v1/appointments/${appointmentId}/medical-record`);
     return response.data;
   },
 
   getRecordsByPatient: async (patientId: string): Promise<MedicalRecord[]> => {
-    const response = await api.get(`/api/v1/patients/${patientId}/medical-records`);
+    const response = await api.get(`/services/v1/patients/${patientId}/medical-records`);
     return response.data;
   },
 
   createRecord: async (data: MedicalRecordCreate): Promise<MedicalRecord> => {
-    const response = await api.post('/api/v1/medical-records', data);
+    const response = await api.post('/services/v1/medical-records', data);
     return response.data;
   },
 
   updateRecord: async (recordId: string, data: MedicalRecordUpdate): Promise<MedicalRecord> => {
-    const response = await api.patch(`/api/v1/medical-records/${recordId}`, data);
+    const response = await api.patch(`/services/v1/medical-records/${recordId}`, data);
     return response.data;
   },
 
   signRecord: async (recordId: string, data: SignRecordRequest): Promise<MedicalRecord> => {
-    const response = await api.patch(`/api/v1/medical-records/${recordId}/sign`, data);
+    const response = await api.patch(`/services/v1/medical-records/${recordId}/sign`, data);
     return response.data;
   },
 };

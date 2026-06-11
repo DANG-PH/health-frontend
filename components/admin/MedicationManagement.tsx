@@ -28,7 +28,7 @@ import {
   EditOutlined,
   StopOutlined
 } from '@ant-design/icons';
-import { inventoryApi, Medication, MedicationCreate, MedicationUpdate } from '@/api/inventory';
+import { inventoryApi, Medication, MedicationCreate, MedicationUpdate } from '@/services/inventory';
 
 const { Title, Text, Paragraph } = Typography;
 

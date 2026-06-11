@@ -28,7 +28,7 @@ api.interceptors.response.use(
       try {
         const refreshToken = localStorage.getItem('refresh_token');
         if (refreshToken) {
-          const res = await axios.post(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
+          const res = await axios.post(`${API_BASE_URL}/services/v1/auth/refresh-token`, {
             refresh_token: refreshToken
           });
           if (res.data && res.data.access_token) {
@@ -59,7 +59,7 @@ export const authApi = {
     formData.append('username', data.username);
     formData.append('password', data.password);
     
-    const response = await api.post('/api/v1/auth/login', formData, {
+    const response = await api.post('/services/v1/auth/login', formData, {
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
@@ -68,79 +68,79 @@ export const authApi = {
   },
   
   register: async (data: any) => {
-    const response = await api.post('/api/v1/auth/signup', data);
+    const response = await api.post('/services/v1/auth/signup', data);
     return response.data;
   },
 
   getMe: async () => {
-    const response = await api.get('/api/v1/auth/me');
+    const response = await api.get('/services/v1/auth/me');
     return response.data;
   },
 
   updateMe: async (data: any) => {
-    const response = await api.patch('/api/v1/auth/me', data);
+    const response = await api.patch('/services/v1/auth/me', data);
     return response.data;
   },
 
   changePassword: async (data: any) => {
-    const response = await api.patch('/api/v1/auth/me/password', data);
+    const response = await api.patch('/services/v1/auth/me/password', data);
     return response.data;
   },
 
   forgotPassword: async (data: { email: string }) => {
-    const response = await api.post('/api/v1/auth/forgot-password', data);
+    const response = await api.post('/services/v1/auth/forgot-password', data);
     return response.data;
   },
 
   verifyResetOtp: async (data: { email: string; otp: string }) => {
-    const response = await api.post('/api/v1/auth/verify-reset-otp', data);
+    const response = await api.post('/services/v1/auth/verify-reset-otp', data);
     return response.data;
   },
 
   resendOtp: async (data: { email: string }) => {
-    const response = await api.post('/api/v1/auth/resend-otp', data);
+    const response = await api.post('/services/v1/auth/resend-otp', data);
     return response.data;
   },
 
   refreshToken: async (data: { refresh_token: string }) => {
-    const response = await api.post('/api/v1/auth/refresh-token', data);
+    const response = await api.post('/services/v1/auth/refresh-token', data);
     return response.data;
   },
 
   resetPassword: async (data: { token: string; new_password: string }) => {
-    const response = await api.post('/api/v1/auth/reset-password', data);
+    const response = await api.post('/services/v1/auth/reset-password', data);
     return response.data;
   },
 
   // --- ADMIN ENDPOINTS (QUẢN LÝ TÀI KHOẢN) ---
   
   createAccount: async (data: any) => {
-    const response = await api.post('/api/v1/auth/accounts', data);
+    const response = await api.post('/services/v1/auth/accounts', data);
     return response.data;
   },
 
   getAccounts: async (skip: number = 0, limit: number = 100) => {
-    const response = await api.get(`/api/v1/auth/accounts?skip=${skip}&limit=${limit}`);
+    const response = await api.get(`/services/v1/auth/accounts?skip=${skip}&limit=${limit}`);
     return response.data;
   },
 
   getAccountDetails: async (accountId: string) => {
-    const response = await api.get(`/api/v1/auth/accounts/${accountId}`);
+    const response = await api.get(`/services/v1/auth/accounts/${accountId}`);
     return response.data;
   },
 
   updateAccount: async (accountId: string, data: any) => {
-    const response = await api.patch(`/api/v1/auth/accounts/${accountId}`, data);
+    const response = await api.patch(`/services/v1/auth/accounts/${accountId}`, data);
     return response.data;
   },
 
   deactivateAccount: async (accountId: string) => {
-    const response = await api.delete(`/api/v1/auth/accounts/${accountId}`);
+    const response = await api.delete(`/services/v1/auth/accounts/${accountId}`);
     return response.data;
   },
 
   reactivateAccount: async (accountId: string) => {
-    const response = await api.patch(`/api/v1/auth/accounts/${accountId}/reactivate`);
+    const response = await api.patch(`/services/v1/auth/accounts/${accountId}/reactivate`);
     return response.data;
   },
 };

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Tag, Space, Modal, Form, Input, Select, App } from 'antd';
 import { PlusOutlined, EditOutlined, StopOutlined, CheckCircleOutlined } from '@ant-design/icons';
-import { authApi } from '@/api/auth';
+import { authApi } from '@/services/auth';
 import { getErrorMessage } from '@/utils/errorHandler';
 
 const { Option } = Select;

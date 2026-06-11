@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Tag, Space, Modal, Form, Input, Select, InputNumber, Switch, Popconfirm, App } from 'antd';
 import { PlusOutlined, EditOutlined, SearchOutlined, DeleteOutlined } from '@ant-design/icons';
-import { doctorApi, Doctor } from '@/api/doctor';
-import { departmentApi, Department } from '@/api/department';
+import { doctorApi, Doctor } from '@/services/doctor';
+import { departmentApi, Department } from '@/services/department';
 import { getErrorMessage } from '@/utils/errorHandler';
 
 const { Option } = Select;

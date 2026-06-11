@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Table, Tag, Button, Space, Modal, Spin, Typography, App } from 'antd';
 import { EyeOutlined, CreditCardOutlined } from '@ant-design/icons';
-import { billingApi, BillingResponse } from '@/api/billing';
-import { reportApi, PatientFinancialSummary } from '@/api/report';
+import { billingApi, BillingResponse } from '@/services/billing';
+import { reportApi, PatientFinancialSummary } from '@/services/report';
 import dayjs from 'dayjs';
 
 const { Title, Text } = Typography;
@@ -62,9 +62,9 @@ export default function PatientInvoices() {
     try {
       // In a real app, you'd call generating API from appointment flow, but here we can mock or use an endpoint if available.
       // Wait, there is POST /billing/{billing_id}/vietqr. We need to add it to API client if not exists.
-      // Let's assume we can fetch it. Let's call standard fetch to /api/v1/billing/{id}/vietqr
+      // Let's assume we can fetch it. Let's call standard fetch to /services/v1/billing/{id}/vietqr
       const token = localStorage.getItem('access_token');
-      const response = await fetch(`http://localhost:8000/api/v1/billing/${selectedInvoice.billing_id}/vietqr`, {
+      const response = await fetch(`http://localhost:8000/services/v1/billing/${selectedInvoice.billing_id}/vietqr`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
